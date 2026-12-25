@@ -78,7 +78,7 @@ openssl req -new -x509 -days 36500 \
 填写好这些信息后，用
 
 ```shell
-envsubst < config.yaml.template > config.yaml
+set -a && source .env && set +a && envsubst < config.yaml.template > config.yaml
 ```
 
 生成最终配置，然后直接运行mihomo即可。

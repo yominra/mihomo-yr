@@ -1,0 +1,139 @@
+
+# ==========================================
+# Mihomo Server Configuration
+# VLESS / Hysteria2 / TUIC / AnyTLS / Snell
+# ==========================================
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+
+# ==========================================
+# Inbound Listeners
+# ==========================================
+
+listeners:
+
+  # ------------------------------------------
+  # 1. VLESS Reality + Vision
+  # ------------------------------------------
+  - name: vless-reality
+    type: vless
+    listen: "::"
+    port: 30250
+    users:
+      - username: user1
+        uuid: "${UUID}"
+        flow: xtls-rprx-vision
+
+    reality-config:
+      dest: apple.com:443
+      private-key: "${VLPrivateKey}"
+      short-id:
+        - "${ShortID}"
+      server-names:
+        - apple.com
+
+  # ------------------------------------------
+  # 2. VLESS WebSocket + TLS CDN Fallback
+  # ------------------------------------------
+  - name: vless-ws-tls
+    type: vless
+    listen: "::"
+    port: 2087
+    users:
+      - username: user1
+        uuid: "${UUID}"
+
+    ws-path: "/${UUID}-vm"
+
+    certificate: "${CERT}"
+    private-key: "${KEY}"
+  # ------------------------------------------
+  # VMess Argo Tunnel
+  # ------------------------------------------
+#- name: vmess-ws
+#    type: vmess
+#    listen: "::"
+#    port: 30251
+#    users:
+#      - username: user1
+#        uuid: "${UUID}"
+#        alterId: 0
+#    ws-path: "/${UUID}-vm"
+  # ------------------------------------------
+  # 3. Hysteria2
+  # ------------------------------------------
+  - name: hysteria2
+    type: hysteria2
+    listen: "::"
+    port: 42807
+
+    users:
+      "user1": "${UUID}"
+
+    ignore-client-bandwidth: false
+
+    alpn:
+      - h3
+
+    certificate: "${CERT}"
+    private-key: "${KEY}"
+
+  # ------------------------------------------
+  # 4. TUIC v5
+  # Port: 19751
+  # ------------------------------------------
+  - name: tuic-v5
+    type: tuic
+    listen: "::"
+    port: 19751
+
+    users:
+      user1: "${UUID}"
+
+    congestion-controller: bbr
+
+    alpn:
+      - h3
+
+    certificate: "${CERT}"
+    private-key: "${KEY}"
+
+  # ------------------------------------------
+  # 5. AnyTLS
+  # Port: 51310
+  # ------------------------------------------
+  - name: anytls
+    type: anytls
+    listen: "::"
+    port: 51310
+
+    users:
+      "user1": "${UUID}"
+
+    certificate: "${CERT}"
+    private-key: "${KEY}"
+
+  # ------------------------------------------
+  # 6. Snell v6
+  # Port: 36885
+  # ------------------------------------------
+  - name: snell-v6
+    type: snell
+    listen: "::"
+    port: 36885
+
+    version: 6
+    psk: "${UUID}"
+    mode: unshaped
+    udp: true
+
+# ==========================================
+# Routing
+# ==========================================
+
+rules:
+  - MATCH,DIRECT

@@ -180,22 +180,27 @@ BBR加速需要内核支持，请自行查询能否开启。如不能请使用Hy
 #### MS Windows / macOS Universe / GNU Linux
 
 v2rayN [https://github.com/2dust/v2rayN](https://github.com/2dust/v2rayN)
+
 Throne (Legacy nekobox) [https://github.com/throneproj/Throne](https://github.com/throneproj/Throne)
+
 NekoBox (qr243vbi Version) [https://github.com/qr243vbi/nekobox](https://github.com/qr243vbi/nekobox)
 
 #### Linux 透明代理
 
 v2rayA [https://github.com/v2rayA/v2rayA](https://github.com/v2rayA/v2rayA)
+
 笔者注：截止到笔者整理第一版mihomo-yr简易教程的时候(2026年12月26日)，v2rayA 仍然没有支持 macOS 的 Packet Filter（PF）防火墙。
 
 #### Android
 
 v2rayNG [https://github.com/2dust/v2rayng](https://github.com/2dust/v2rayng)
+
 Throne (Legacy nekobox) [https://github.com/throneproj/ThroneForAndroid](https://github.com/throneproj/ThroneForAndroid)
 
 #### iOS (非中国大陆区)
 
 Streisand (Xray) [https://apps.apple.com/us/app/streisand/id6450534064](https://apps.apple.com/us/app/streisand/id6450534064)
+
 Clash Mi [https://apps.apple.com/us/app/clash-mi/id6744321968](https://apps.apple.com/us/app/clash-mi/id6744321968)
 
 笔者注：Anywhere是**恶意软件**，由 知识噪音 指出，请不要下载。

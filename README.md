@@ -52,6 +52,16 @@ https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd6
 ```
 然后chmod +x并用apt安装
 
+#### 后台运行
+mihomo
+```shell
+nohup mihomo > /root/.config/mihomo/mihomo.log 2>&1 &
+```
+Psiphon3单行版
+```shell
+./sbwpph_amd64 -b 127.0.0.1:40000 --cfon --country US > /root/.config/mihomo/wgph.log 2>&1 &
+./sbwpph_arm64 -b 127.0.0.1:40000 --cfon --country US > /root/.config/mihomo/wgph.log 2>&1 &
+```
 #### 爬取配置文件模板
 ```
 wget https://raw.githubusercontent.com/yominra/mihomo-yr/main/config.yaml.template

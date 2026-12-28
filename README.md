@@ -122,6 +122,21 @@ wget https://raw.githubusercontent.com/yonggekkk/sing-box-yg/main/sbwpph_amd64 &
 ```shell
 wget https://raw.githubusercontent.com/yonggekkk/sing-box-yg/main/sbwpph_arm64 && chmod +x sbwpph_arm64
 ```
+
+笔者注：在使用甬哥的单行版Psiphon时，容易出现
+```shell
+./wgph: line 1: $'\r': command not found
+```
+错误
+
+此时只需要
+```
+sed -i 's/\r$//' ./sbwpph_amd64
+sed -i 's/\r$//' ./sbwpph_amd64
+```
+即可
+
+
 运行示例：
 ```shell
 ./sbwpph_amd64 -h

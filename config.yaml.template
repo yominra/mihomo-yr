@@ -92,7 +92,7 @@ listeners:
     port: 19751
 
     users:
-      user1: "${UUID}"
+      "${UUID}": "${UUID}"
 
     congestion-controller: bbr
 

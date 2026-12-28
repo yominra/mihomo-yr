@@ -101,6 +101,12 @@ set -a && source .env && set +a && envsubst < config.yaml.template > config.yaml
 
 生成最终配置，然后直接运行mihomo即可。
 
+
+### 赛风 Psiphon3 单行版
+
+[https://github.com/krebsgeorge/wg-psiphon](https://github.com/krebsgeorge/wg-psiphon)
+
+
 ### BBR加速
 
 如果您要使用基于TCP的协议，如Snell v6等或者tsubasa协议，请开启BBR加速。

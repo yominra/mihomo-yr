@@ -114,10 +114,12 @@ wget https://raw.githubusercontent.com/yonggekkk/sing-box-yg/main/sbwpph_arm64 &
 ```
 运行示例：
 ```shell
-./wgph -h
+./sbwpph_amd64 -h
+./sbwpph_arm64 -h
 ```
 ```shell
-./wgph -b 127.0.0.1:40000 --cfon --country US
+./sbwpph_amd64 -b 127.0.0.1:40000 --cfon --country US
+./sbwpph_arm64 -b 127.0.0.1:40000 --cfon --country US
 ```
 支持了这些国家
 ```txt

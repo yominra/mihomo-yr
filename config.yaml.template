@@ -134,6 +134,25 @@ listeners:
 # ==========================================
 # Routing
 # ==========================================
-
+proxies:
+  - name: "psiphon3-socks5"
+    type: socks5
+    server: 127.0.0.1
+    port: 40000
+    udp: false
+  - name: warp-out
+    type: wireguard
+    server: 2606:4700:d0::a29f:c001
+    port: 2408
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8d2b:1832:f5c2:36e8:d556
+    private-key: ""
+    public-key: ""
+    allowed-ips:
+      - 0.0.0.0/0
+      - ::/0
+    reserved: [88, 64, 76]
+    udp: true
 rules:
+  - DOMAIN-SUFFIX,example.com,psiphon3-socks5
   - MATCH,DIRECT

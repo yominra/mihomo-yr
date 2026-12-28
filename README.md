@@ -40,7 +40,26 @@ DNS=2a00:1098:2b::1 2a00:1098:2c::1
 在使用systemd-resolved的Linux主机上**不推荐**修改/etc/resolv.conf来指定DNS服务器。
 
 ### 使用
+前往metacubex/mihomo
+[https://github.com/metacubex/mihomo](https://github.com/MetaCubeX/mihomo/releases)
+下载对应的平台版本
+个人常用
+```link
+https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-arm64-v1.19.36.deb
+```
+```link
+https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-v3-v1.19.36.deb
+```
+然后chmod +x并用apt安装
 
+#### 爬取配置文件模板
+```
+wget https://raw.githubusercontent.com/yominra/mihomo-yr/main/config.yaml.template
+```
+#### 迁移ygkkkca证书
+```shell
+mv /root/ygkkkca/*.* /root/.config/mihomo/
+```
 在使用之前，请先在.env文件中指定UUID
 
 如果您要使用Vless+reality协议，则需要指定公钥、私钥与ShortID
@@ -76,7 +95,6 @@ openssl req -new -x509 -days 36500 \
 [https://github.com/acmesh-official/acme.sh](https://github.com/acmesh-official/acme.sh)
 
 填写好这些信息后，用
-
 ```shell
 set -a && source .env && set +a && envsubst < config.yaml.template > config.yaml
 ```
